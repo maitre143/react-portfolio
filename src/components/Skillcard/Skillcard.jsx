@@ -1,18 +1,28 @@
-import React from 'react'
-import'./Skillcard.css'
-function SkillCard({name, level, icon}) {
-    const levelPercent = {Beginner: 33, Intermediate: 66, Advanced: 90}
-    const pct = levelPercent [level] || 50;
+import "./Skillcard.css";
+
+function Skillcard({ name, level, percentage, icon }) {
   return (
-    <div className='skill-card'>
-      {icon && <span className='skill-icon'>{icon}</span>}
-      <h4 className='skill-name'>{name}</h4>
-      <p className='skill-level'>{level}</p>
-      <div className='skill-bar'>
-        <div className='skill-fill'style={{width: `${pct}%`}}/>
+    <div className="skill-card">
+
+      <div className="skill-icon">
+        {icon}
       </div>
+
+      <h3>{name}</h3>
+
+      <span className="skill-level">
+        {level}
+      </span>
+
+      <div className="skill-bar">
+        <div
+          className="skill-progress"
+          style={{ width: `${percentage}%` }}
+        ></div>
+      </div>
+
     </div>
-  )
+  );
 }
 
-export default SkillCard
+export default Skillcard;

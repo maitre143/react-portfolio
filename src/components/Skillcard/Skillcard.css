@@ -1,49 +1,60 @@
-/* src/components/SkillCard/SkillCard.css */
-
 .skill-card {
-background: var(--light);
-border: 2px solid var(--primary);
-border-radius: 12px;
-padding: 30px 20px;
-text-align: center;
-transition: transform 0.3s, box-shadow 0.3s;
+  background: var(--surface);
+  border: 1px solid var(--border);
+
+  border-radius: 14px;
+  padding: 30px 24px;
+
+  text-align: center;
+
+  box-shadow: var(--shadow);
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .skill-card:hover {
-transform: translateY(-5px);
-box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  transform: translateY(-5px);
+  border-color: var(--accent);
 }
 
 .skill-icon {
-font-size: 2.5rem;
-display: block;
-margin-bottom: 0.5rem;
+  font-size: 2.4rem;
+  margin-bottom: 15px;
 }
 
-.skill-name {
-margin: 0 0 0.25rem;
-font-size: 1.2rem;
-font-weight: bold;
-color: var(--text);
+.skill-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  color: var(--text);
 }
 
 .skill-level {
-font-size: 0.9rem;
-color: var(--accent);
-margin: 0 0 1rem;
-font-weight: 600;
+  display: inline-block;
+
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  margin-bottom: 20px;
 }
 
 .skill-bar {
-background: #E5E7EB;
-border-radius: 9999px;
-height: 8px;
-width: 100%;
+  width: 100%;
+  height: 8px;
+
+  background: var(--border);
+
+  border-radius: 20px;
+  overflow: hidden;
 }
 
-.skill-fill {
-background: var(--primary);
-border-radius: 9999px;
-height: 100%;
-transition: width 1s ease-in-out;
+.skill-progress {
+  height: 100%;
+  background: var(--primary);
+
+  border-radius: 20px;
+
+  transition: width 0.5s ease;
 }

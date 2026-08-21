@@ -1,75 +1,287 @@
-/* STREAMING_CHUNK:Styling the main hero section... */
-.hero-section {
-  margin-top: 0;
-  text-align: center;
-  background: linear-gradient(135deg, var(--primary), #2E86AB);
-  color: var(--white);
-  padding: 100px 5% 80px;
+/* =========================
+   HERO SECTION
+   ========================= */
 
-  /* Modern flexbox touches to center everything vertically */
-  min-height: 60vh;
+.hero {
+  min-height: 70vh;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  position: relative;
-  z-index: 0;
+  text-align: center;
+  padding: 80px 20px;
+
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      #c4b5fd 0%,
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 75%,
+      #67e8f9 0%,
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #ede9fe,
+      #f8fafc 55%,
+      #ecfeff
+    );
+
+  color: #1e1b4b;
 }
 
 .hero-content {
-max-width: 800px;
+  max-width: 950px;
 }
 
-/* STREAMING_CHUNK:Defining keyframe animations... /
-/ Animations */
-@keyframes fadeInUp {
-from { opacity: 0; transform: translateY(30px); }
-to { opacity: 1; transform: translateY(0); }
+
+/* =========================
+   HEADING
+   ========================= */
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.1;
+  font-weight: 800;
+  color: #1e1b4b;
 }
 
-/* STREAMING_CHUNK:Applying animations to text elements... */
-.hero-section h1 {
-font-size: 3.5rem;
-margin-bottom: 20px;
-animation: fadeInUp 0.8s ease 0.2s both;
+.hero h1 span {
+  background: linear-gradient(
+    135deg,
+    #7c3aed,
+    #06b6d4
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-@media (min-width: 900px) {
-  .hero-section h1 {
-    white-space: nowrap;
+
+/* =========================
+   DESCRIPTION
+   ========================= */
+
+.hero p {
+  margin: 28px auto;
+  max-width: 650px;
+  color: #475569;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+
+/* =========================
+   BUTTON CONTAINER
+   ========================= */
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+
+/* =========================
+   ALL HERO BUTTONS
+   ========================= */
+
+.hero-buttons .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 14px 26px;
+
+  border-radius: 10px;
+
+  font-size: 1rem;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+
+  opacity: 1 !important;
+}
+
+.hero-buttons .btn:hover {
+  transform: translateY(-3px);
+}
+
+
+/* =========================
+   VIEW MY WORK
+   ========================= */
+
+.hero-buttons .btn-primary {
+  background: linear-gradient(
+    135deg,
+    #7c3aed,
+    #06b6d4
+  ) !important;
+
+  color: #ffffff !important;
+
+  border: 2px solid transparent !important;
+
+  box-shadow:
+    0 8px 25px rgba(124, 58, 237, 0.3);
+}
+
+.hero-buttons .btn-primary:hover {
+  box-shadow:
+    0 12px 30px rgba(124, 58, 237, 0.45);
+}
+
+
+/* =========================
+   CONTACT ME - LIGHT MODE
+   ========================= */
+
+.hero-buttons .btn-outline {
+  background: #ffffff !important;
+
+  color: #4c1d95 !important;
+
+  border: 2px solid #7c3aed !important;
+
+  box-shadow:
+    0 6px 18px rgba(124, 58, 237, 0.15) !important;
+}
+
+.hero-buttons .btn-outline:hover {
+  background: #7c3aed !important;
+
+  color: #ffffff !important;
+
+  border-color: #7c3aed !important;
+
+  box-shadow:
+    0 10px 25px rgba(124, 58, 237, 0.3) !important;
+}
+
+
+/* =========================
+   DARK MODE
+   ========================= */
+
+[data-theme="dark"] .hero {
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(124, 58, 237, 0.35),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 75%,
+      rgba(6, 182, 212, 0.25),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #0f0720,
+      #111827 55%,
+      #06202a
+    );
+
+  color: #f8fafc;
+}
+
+
+/* =========================
+   DARK HEADING
+   ========================= */
+
+[data-theme="dark"] .hero h1 {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .hero h1 span {
+  background: linear-gradient(
+    135deg,
+    #a78bfa,
+    #22d3ee
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  color: transparent;
+}
+
+
+/* =========================
+   DARK DESCRIPTION
+   ========================= */
+
+[data-theme="dark"] .hero p {
+  color: #cbd5e1;
+}
+
+
+/* =========================
+   CONTACT ME - DARK MODE
+   ========================= */
+
+[data-theme="dark"] .hero-buttons .btn-outline {
+  background: rgba(255, 255, 255, 0.05) !important;
+
+  color: #f8fafc !important;
+
+  border: 2px solid #a78bfa !important;
+
+  box-shadow: none !important;
+}
+
+[data-theme="dark"] .hero-buttons .btn-outline:hover {
+  background: #7c3aed !important;
+
+  color: #ffffff !important;
+
+  border-color: #a78bfa !important;
+
+  box-shadow:
+    0 8px 25px rgba(124, 58, 237, 0.35) !important;
+}
+
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 600px) {
+
+  .hero {
+    min-height: 65vh;
+    padding: 60px 18px;
   }
-}
 
-.highlight {
-color: var(--accent);
-}
+  .hero h1 {
+    font-size: 2.4rem;
+  }
 
-.tagline {
-font-size: 1.25rem;
-margin-bottom: 40px;
-animation: fadeInUp 0.8s ease 0.4s both;
-color: rgba(255, 255, 255, 0.9);
-}
+  .hero p {
+    font-size: 1rem;
+  }
 
-/* STREAMING_CHUNK:Applying animations to buttons and setting layout... */
-.hero-buttons {
-display: flex;
-gap: 20px;
-justify-content: center;
-animation: fadeInUp 0.8s ease 0.6s both;
-}
-
-/* STREAMING_CHUNK:Adding responsive styles for mobile devices... /
-/ Responsive Adjustments for Mobile */
-@media (max-width: 768px) {
-.hero-section h1 {
-font-size: 2.5rem;
-}
-
-.hero-buttons {
+  .hero-buttons {
     flex-direction: column;
-    gap: 15px;
-}
+    align-items: center;
+  }
 
-
+  .hero-buttons .btn {
+    width: 200px;
+  }
 }

@@ -1,29 +1,37 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import './Hero.css';
-
-function getGreeting() {
-    const hour = new Date().getHours();
-    if (hour < 12) return 'Good Morning';
-    if (hour < 17) return 'Good Afternoon';
-    return 'Good Evening';
-}
+import { Link } from "react-router-dom";
+import "./Hero.css";
 
 function Hero() {
-    const greeting = getGreeting();
+  return (
+    <section className="hero">
 
-    return (
-        <section className="hero-section">
-            <div className="hero-content">
-                <h1>{greeting}, I'm <span className="highlight">MAITREYA RAJU</span> 👋</h1>
-                <p className="tagline">I build beautiful, fast, accessible websites.</p>
-                
-                <div className="hero-buttons">
-                    <Link to="/projects" className="btn btn-primary">View My Work</Link>
-                    <Link to="/contact" className="btn btn-secondary">Contact Me</Link>
-                </div>
-            </div>
-        </section>
-    );
+      <div className="hero-content">
+
+        <h1>
+          Good Morning, I'm{" "}
+          <span>MAITREYA RAJU</span> 👋
+        </h1>
+
+        <p>
+          I build beautiful, fast, accessible websites.
+        </p>
+
+        <div className="hero-buttons">
+
+          <Link to="/projects" className="btn btn-primary">
+            View My Work
+          </Link>
+
+          <Link to="/contact" className="btn btn-outline">
+            Contact Me
+          </Link>
+
+        </div>
+
+      </div>
+
+    </section>
+  );
 }
-export default Hero
+
+export default Hero;
