@@ -1,4 +1,4 @@
-import './AboutSection.css';
+import "./Aboutsection.css";
 
 function AboutSection() {
   return (

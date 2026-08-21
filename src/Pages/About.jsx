@@ -1,4 +1,4 @@
-import "./AboutPage.css";
+import "./Aboutpage.css";
 import AboutSection from '../components/Aboutsection/Aboutsection';
 import GitHubStats from "../components/GitHubstats/GitHub";
 import SkillCard from "../components/Skillcard/Skillcard";
