@@ -1,5 +1,5 @@
 import { useParams, Link } from 'react-router-dom';
-import { projectsData } from '../data/projects';
+import { projectsData } from '../components/Data/projects';
 
 function ProjectDetail() {
 const { id } = useParams();
